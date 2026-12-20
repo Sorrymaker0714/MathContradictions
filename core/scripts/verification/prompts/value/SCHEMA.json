@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "enum": [
+        "EQUIVALENT",
+        "NOT_EQUIVALENT",
+        "UNRESOLVED"
+      ],
+      "type": "string"
+    },
+    "gold_version": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "interface": {
+      "const": "V1.1"
+    },
+    "needs_review": {
+      "type": "boolean"
+    },
+    "provenance": {
+      "const": "MACHINE_JUDGED"
+    },
+    "reason": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "unresolved_cause": {
+      "enum": [
+        "NONE",
+        "EQUIVALENCE",
+        "FORMAT_OR_UNIT",
+        "GOLD"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "input_sha256",
+    "interface",
+    "provenance",
+    "gold_version",
+    "decision",
+    "unresolved_cause",
+    "needs_review",
+    "reason"
+  ],
+  "type": "object"
+}

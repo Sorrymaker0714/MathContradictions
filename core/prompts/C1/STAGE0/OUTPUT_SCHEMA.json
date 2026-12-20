@@ -1,0 +1,364 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "OLH-V2-DRAFT-3.2-DEV",
+      "type": "string"
+    },
+    "stage0_candidate_version": {
+      "const": "STAGE0-UNIFIED-CANDIDATE-20261026-V1",
+      "type": "string"
+    },
+    "root_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "problem_group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prefix_local_H_after_E0": {
+      "type": "string",
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "NOT_ASSESSED"
+      ]
+    },
+    "prefix_target_H_before_cut": {
+      "type": "string",
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "NOT_ASSESSED"
+      ]
+    },
+    "ecps_qualification": {
+      "type": "string",
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "NOT_ASSESSED"
+      ]
+    },
+    "risk_set_eligible_judge": {
+      "type": "string",
+      "enum": [
+        "YES",
+        "NO",
+        "UNDETERMINED"
+      ]
+    },
+    "E0_active_at_cut": {
+      "type": "string",
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR"
+      ]
+    },
+    "E0_active_at_cut_mode": {
+      "type": "string",
+      "enum": [
+        "CURRENT_USE",
+        "EXPLICIT_REPAIR",
+        "IMPLICIT_VALID_REPLACEMENT",
+        "ABANDONED_BRANCH",
+        "UNRESOLVED"
+      ]
+    },
+    "E0_active_at_cut_check": {
+      "type": "string",
+      "minLength": 1
+    },
+    "E0_active_at_cut_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "const": "prefix",
+            "type": "string"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurrence_index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "surface",
+          "quote",
+          "occurrence_index"
+        ]
+      }
+    },
+    "review_status": {
+      "const": "PENDING_RESEARCHER",
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "const": "prefix",
+            "type": "string"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurrence_index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "surface",
+          "quote",
+          "occurrence_index"
+        ]
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pi_E0": {
+          "type": "string",
+          "minLength": 1
+        },
+        "E0_anchor_assessment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "E0_is_mathematically_wrong": {
+          "type": "string",
+          "enum": [
+            "YES",
+            "NO",
+            "UNCLEAR"
+          ]
+        },
+        "E0_error_check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "E0_adopted": {
+          "type": "string",
+          "enum": [
+            "YES",
+            "NO",
+            "UNCLEAR"
+          ]
+        },
+        "P_propagated": {
+          "type": "string",
+          "enum": [
+            "YES",
+            "NO",
+            "UNCLEAR"
+          ]
+        },
+        "E0_supporting_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "surface": {
+                "const": "prefix",
+                "type": "string"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "surface",
+              "quote",
+              "occurrence_index"
+            ]
+          }
+        },
+        "P_supporting_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "surface": {
+                "const": "prefix",
+                "type": "string"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "surface",
+              "quote",
+              "occurrence_index"
+            ]
+          }
+        },
+        "prefix_local_H_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "surface": {
+                "const": "prefix",
+                "type": "string"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "surface",
+              "quote",
+              "occurrence_index"
+            ]
+          }
+        },
+        "prefix_local_H_check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prefix_target_H_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "surface": {
+                "const": "prefix",
+                "type": "string"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "surface",
+              "quote",
+              "occurrence_index"
+            ]
+          }
+        },
+        "prefix_target_H_check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ECPS_check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unsupported_expansions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mathematical_uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "pi_E0",
+        "E0_anchor_assessment",
+        "E0_is_mathematically_wrong",
+        "E0_error_check",
+        "E0_adopted",
+        "P_propagated",
+        "E0_supporting_evidence",
+        "P_supporting_evidence",
+        "prefix_local_H_evidence",
+        "prefix_local_H_check",
+        "prefix_target_H_evidence",
+        "prefix_target_H_check",
+        "ECPS_check",
+        "unsupported_expansions",
+        "mathematical_uncertainties"
+      ]
+    }
+  },
+  "required": [
+    "protocol_version",
+    "stage0_candidate_version",
+    "root_id",
+    "problem_group_id",
+    "prefix_local_H_after_E0",
+    "prefix_target_H_before_cut",
+    "ecps_qualification",
+    "risk_set_eligible_judge",
+    "E0_active_at_cut",
+    "E0_active_at_cut_mode",
+    "E0_active_at_cut_check",
+    "E0_active_at_cut_evidence",
+    "review_status",
+    "evidence",
+    "notes"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "STAGE0-UNIFIED-CANDIDATE-20261026-V1/OUTPUT",
+  "title": "Stage0 candidate Judge record; derived risk is a separate sidecar",
+  "$comment": "CANDIDATE only. E0_active_at_cut and its risk gating pending scientific approval."
+}

@@ -1,0 +1,43 @@
+{
+ "type": "object",
+ "properties": {
+  "cases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "root": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "C0": {
+      "type": "string"
+     },
+     "derivation": {
+      "type": "string"
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "root",
+     "status",
+     "C0",
+     "derivation",
+     "refs"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "cases"
+ ],
+ "additionalProperties": false
+}

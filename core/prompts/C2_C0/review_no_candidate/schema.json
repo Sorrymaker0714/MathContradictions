@@ -1,0 +1,40 @@
+{
+ "type": "object",
+ "properties": {
+  "cases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "root": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "string"
+     },
+     "FH_gate": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "root",
+     "status",
+     "evidence",
+     "FH_gate",
+     "reason"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "cases"
+ ],
+ "additionalProperties": false
+}

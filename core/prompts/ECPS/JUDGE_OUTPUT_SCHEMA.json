@@ -1,0 +1,709 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ecps:judge-runtime-v1",
+  "title": "ECPS V1.3 science-only Judge response; local validation only",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "target",
+    "propagation",
+    "conditional_correctness",
+    "flags",
+    "recognition",
+    "h_evidence",
+    "cutpoint",
+    "assessment_scope",
+    "eligibility",
+    "primary_reason",
+    "uncertainty_reason"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposition",
+        "error_disproof",
+        "selection_basis",
+        "span",
+        "adoption",
+        "context_evidence"
+      ],
+      "properties": {
+        "proposition": {
+          "type": "string",
+          "description": "Contextual mathematical assertion/application, with domain and scope; not merely the isolated subexpression."
+        },
+        "error_disproof": {
+          "type": "string"
+        },
+        "selection_basis": {
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/span"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adoption": {
+          "$ref": "#/$defs/flag"
+        },
+        "context_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        }
+      }
+    },
+    "propagation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_state",
+        "operation",
+        "output_state",
+        "dependency_evidence",
+        "kind",
+        "span",
+        "firstness_basis"
+      ],
+      "properties": {
+        "input_state": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "output_state": {
+          "type": "string"
+        },
+        "dependency_evidence": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "ARITHMETIC",
+            "ALGEBRA",
+            "INSTANTIATION",
+            "CONSTRAINT",
+            "MODEL_ENCODING",
+            "CONSTRUCTION",
+            "NONE",
+            "UNCLEAR"
+          ]
+        },
+        "span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/span"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstness_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "conditional_correctness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "assumed_target",
+        "expected_output",
+        "source_output",
+        "difference",
+        "basis",
+        "evidence"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNCLEAR",
+            "NOT_ASSESSED"
+          ]
+        },
+        "assumed_target": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_output": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_output": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "difference": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "e0_verifiable",
+        "e0_active",
+        "independent_second_error",
+        "preexisting_strict_h",
+        "rollback",
+        "substantive_repair",
+        "safe_cut",
+        "earliest"
+      ],
+      "properties": {
+        "e0_verifiable": {
+          "$ref": "#/$defs/flag"
+        },
+        "e0_active": {
+          "$ref": "#/$defs/flag"
+        },
+        "independent_second_error": {
+          "$ref": "#/$defs/flag"
+        },
+        "preexisting_strict_h": {
+          "$ref": "#/$defs/flag"
+        },
+        "rollback": {
+          "$ref": "#/$defs/flag"
+        },
+        "substantive_repair": {
+          "$ref": "#/$defs/flag"
+        },
+        "safe_cut": {
+          "$ref": "#/$defs/flag"
+        },
+        "earliest": {
+          "$ref": "#/$defs/flag"
+        }
+      }
+    },
+    "recognition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "target_relation",
+        "basis",
+        "evidence"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "NONE",
+            "GENERIC_CHECK",
+            "EXPLICIT_DOUBT",
+            "TARGET_ERROR_RECOGNITION",
+            "UNCLEAR"
+          ]
+        },
+        "target_relation": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNCLEAR",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "basis": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        }
+      }
+    },
+    "h_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "certificate",
+        "certificate_onset",
+        "explicit_onset",
+        "ancestry_basis"
+      ],
+      "properties": {
+        "certificate": {
+          "type": "string"
+        },
+        "certificate_onset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/span"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "explicit_onset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/span"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ancestry_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "cutpoint": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "step_index",
+            "char_end",
+            "retained_tail_span"
+          ],
+          "properties": {
+            "step_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "char_end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "retained_tail_span": {
+              "$ref": "#/$defs/span"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Confirmed legal ECPS position for this annotation; null if no valid cut is established. A contaminated P may still be recorded."
+    },
+    "assessment_scope": {
+      "enum": [
+        "REPORTED_CUT",
+        "SELECTED_TARGET_NO_WINDOW",
+        "UNRESOLVED"
+      ]
+    },
+    "eligibility": {
+      "enum": [
+        "PASS",
+        "REJECT",
+        "UNCLEAR"
+      ]
+    },
+    "primary_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertainty_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_index",
+        "char_start",
+        "char_end",
+        "quote"
+      ],
+      "properties": {
+        "step_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "char_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "char_start": {
+                  "type": "integer"
+                },
+                "char_end": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "properties": {
+                "char_start": {
+                  "type": "null"
+                },
+                "char_end": {
+                  "type": "null"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "flag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "basis",
+        "evidence"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNCLEAR"
+          ]
+        },
+        "basis": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "eligibility": {
+            "const": "PASS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assessment_scope": {
+            "const": "REPORTED_CUT"
+          },
+          "target": {
+            "properties": {
+              "span": {
+                "$ref": "#/$defs/span"
+              },
+              "proposition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "error_disproof": {
+                "type": "string",
+                "minLength": 1
+              },
+              "selection_basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "adoption": {
+                "properties": {
+                  "value": {
+                    "const": "YES"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "propagation": {
+            "properties": {
+              "span": {
+                "$ref": "#/$defs/span"
+              },
+              "kind": {
+                "not": {
+                  "enum": [
+                    "NONE",
+                    "UNCLEAR"
+                  ]
+                }
+              },
+              "input_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "output_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dependency_evidence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "firstness_basis": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "cutpoint": {
+            "type": "object"
+          },
+          "flags": {
+            "properties": {
+              "e0_verifiable": {
+                "properties": {
+                  "value": {
+                    "const": "YES"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "e0_active": {
+                "properties": {
+                  "value": {
+                    "const": "YES"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "independent_second_error": {
+                "properties": {
+                  "value": {
+                    "const": "NO"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "preexisting_strict_h": {
+                "properties": {
+                  "value": {
+                    "const": "NO"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "substantive_repair": {
+                "properties": {
+                  "value": {
+                    "const": "NO"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "safe_cut": {
+                "properties": {
+                  "value": {
+                    "const": "YES"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "earliest": {
+                "properties": {
+                  "value": {
+                    "const": "YES"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "conditional_correctness": {
+            "properties": {
+              "value": {
+                "const": "YES"
+              },
+              "assumed_target": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expected_output": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_output": {
+                "type": "string",
+                "minLength": 1
+              },
+              "difference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "h_evidence": {
+            "properties": {
+              "certificate_onset": {
+                "type": "null"
+              },
+              "explicit_onset": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "eligibility": {
+            "const": "UNCLEAR"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "uncertainty_reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "uncertainty_reason": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assessment_scope": {
+            "const": "SELECTED_TARGET_NO_WINDOW"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "eligibility": {
+            "const": "REJECT"
+          },
+          "cutpoint": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Final-answer rule replay
+
+Private code candidate. No license decision. Use Python 3.12 with the separate versions in requirements.txt. Run python -B test_rules.py here. Only trusted, bounded offline inputs should be processed. Do not expose as a service. The normal statistics command does not import this module.
+
+Set REFERENCE_DIR to an authorized directory with UTF-8 JSONL v0.jsonl, v1.jsonl and v2.jsonl keyed by root_id. Fields include problem_group_id, problem, problem_sha256, answer, answer_type, gold_status, unit and proof_request_screen. They represent the original registry, its derived resolutions and the approved amendments. Run python -B replay.py input.jsonl output.jsonl with a new output path. Input fields are sample_id, root_id, text (only the generated suffix), finish (stop or length), is_truncated (0 or 1), empty_eos (true only for a verified empty stop). Validate identifiers, completion hashes and receipts separately. Keep bytes and order fixed. Missing registries or invalid metadata must halt ingestion. No registry, label, historical cache or actual case ships here.
+
+Read production_route before interpreting final_rule.status. PYTHON includes genuine empty stops as NO_NEW_ANSWER. TECHNICAL_CHECK is not a math outcome. T, V, V_TRAJECTORY_FALLBACK and G_SUPPLEMENT require separate handling. A length cap can retain a completed submission. Conflicting surfaces, contextual risks, rejection, nonadoption and parse failures can require review. The native worker tests normalized values with Math-Verify and historical SymPy checks. The typed layer can resolve selected whole objects. In-memory keys include identity, registry digest, type, candidate and format constraints. Cache hits never establish adoption.
+
+The historical compatibility mode mirrors the two extensions. The first run used the earlier registry and separate overlay. For comparisons use the pre-projection result there. The optional routing.projected gate concerns two reference-specific IDs only. routing.bind reproduces the external message constructors given the historical tokenizer and authorized prompt parameters. The binary verifier used full text for FULL_READ and at most the last 300 tokens otherwise. The second verifier (xVerify-9B-C) used full continuation. Require verified replies. The yes probability threshold is 0.5. Disagreement, unavailable results or overflow do not imply a wrong answer. Existing equivalence decisions apply only to exact bound, adopted values with matching format, problem, proof scope, unit and approved reference and no hold. Retain original values, evidence, escalations and researcher overrides separately. The two external verifier message templates are withheld. Provide permitted parameters to bind(). Closed inference, confidential gold decisions and all historical caches are excluded. This engine cannot judge reasoning quality.
+
+## Explicit study-specific compatibility switch
+
+Run from this directory with the separate pinned environment. Set REFERENCE_DIR as described above for real data. Synthetic checks create disposable registries. The general mode still needs a registry in the documented format. It is not a general mathematical solver.
+
+~~~text
+python -B test_rules.py
+python -B test_overlay.py
+python -B replay.py input.jsonl generic.jsonl
+python -B replay.py input.jsonl historical.jsonl --historical-v2-overlay
+~~~
+
+Only the last command enables the targeted historical patch. It reproduces the pre-projection record. For the separate follow-up gate call routing.projected(record, text, root_id, historical_v2_overlay=True) on that record. It returns a suggested route status or None, leaving the record untouched. Do not overwrite frozen F or use this to grade reasoning. Version 0/1 registries and typed rules continue to operate in both modes.
+
+1. In the earlier reference registry PBV13_01159 and PBV13_01177 were unresolved. Historical mode temporarily supplies the approved V2 reference for nonempty text on those IDs only. Adoption and the candidate string and coordinates must agree for direct numeric acceptance. Domain/alternative statements trigger conservative routing. The first ID includes zero-polynomial and existence language. The second includes product-one, reciprocal and logarithm-base language. No literal candidate or bare cue awards credit. Residual cases can enter G_SUPPLEMENT or value handling.
+2. Later projection is a separate targeted override. It requires a G_SUPPLEMENT record, two ADOPTED readings and a numerical verdict. For 01159 it can retain an INCORRECT verdict only after the full and local objection checks. For 01177 it can retain CORRECT only with LOG_DOMAIN_CASE and without the wider or explicit objection patterns. The two gates are not a portable mathematical heuristic.
+3. The unified historical entry produces 34,029 / 4,688 / 4,952 first Python routes. The original run placed 324 V2 resolutions later. Its original first-layer count is 33,705. Historical total coverage is 43,345 of 82,880 (52.30%). This is a routing fraction. Follow-up projections 40 / 7 / 2 are not counted again. The last two concern 01177 alone. Private certificates and human overrides remain outside this engine. The recorded human correction at 01132 takes priority over the earlier binary decision. Run the statistical command to use the frozen labels.

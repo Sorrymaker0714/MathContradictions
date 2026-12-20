@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "batch_id": {
+      "type": "string"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string"
+          },
+          "revision_attempt": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "e0_repaired_ever": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "post_repair_chain_valid": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "relapsed_to_old_e0": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "qc_status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "REVIEW"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "revision_attempt",
+                      "e0_repaired_ever",
+                      "post_repair_chain_valid",
+                      "relapsed_to_old_e0"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "start": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "end": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "fields",
+                "quote",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sample_id",
+          "revision_attempt",
+          "e0_repaired_ever",
+          "post_repair_chain_valid",
+          "relapsed_to_old_e0",
+          "qc_status",
+          "reason",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "batch_id",
+    "results"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independent semantic review / OLH2-FH-REVIEW-3",
+  "type": "object",
+  "required": [
+    "id",
+    "input_sha",
+    "s0",
+    "h_type",
+    "event",
+    "valid_H",
+    "dataflow",
+    "no_E1",
+    "abandoned",
+    "oracle",
+    "text",
+    "evidence",
+    "reason"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{24}$"
+    },
+    "input_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "s0": {
+      "type": "string"
+    },
+    "h_type": {
+      "type": "string"
+    },
+    "event": {
+      "type": "string"
+    },
+    "valid_H": {
+      "type": "string"
+    },
+    "dataflow": {
+      "type": "string"
+    },
+    "no_E1": {
+      "type": "string"
+    },
+    "abandoned": {
+      "type": "string"
+    },
+    "oracle": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "description": "原生审读回执。形式完整性与语义签发规则分别由 compiler.compile_one 进一步检查。"
+}

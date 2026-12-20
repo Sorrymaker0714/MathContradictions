@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "OLH-V2-DRAFT-3.2-DEV/STAGE1_OUTPUT",
+  "title": "OLH-V2-DRAFT-3.2-DEV STAGE1_OUTPUT",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "OLH-V2-DRAFT-3.2-DEV",
+      "type": "string"
+    },
+    "root_id": {
+      "type": "string"
+    },
+    "sample_id": {
+      "type": "string"
+    },
+    "local_H": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR"
+      ],
+      "type": "string"
+    },
+    "first_confirmed_H": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "H_type": {
+              "enum": [
+                "H1",
+                "H2",
+                "H3.1",
+                "H3.2",
+                "H3.3"
+              ],
+              "type": "string"
+            },
+            "evidence": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "surface": {
+                  "enum": [
+                    "prefix",
+                    "continuation"
+                  ],
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "occurrence_index": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "surface",
+                "quote",
+                "occurrence_index"
+              ]
+            },
+            "supporting_evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "evidence": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "surface": {
+                        "enum": [
+                          "prefix",
+                          "continuation"
+                        ],
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "occurrence_index": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "surface",
+                      "quote",
+                      "occurrence_index"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "evidence",
+                  "role"
+                ]
+              }
+            },
+            "one_sentence_check": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "required": [
+            "H_type",
+            "evidence",
+            "supporting_evidence",
+            "one_sentence_check"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "earlier_unclear_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "surface": {
+                "enum": [
+                  "prefix",
+                  "continuation"
+                ],
+                "type": "string"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "surface",
+              "quote",
+              "occurrence_index"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence",
+          "reason"
+        ]
+      }
+    },
+    "later_H_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "YES",
+              "UNCLEAR"
+            ],
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "surface": {
+                "enum": [
+                  "prefix",
+                  "continuation"
+                ],
+                "type": "string"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "surface",
+              "quote",
+              "occurrence_index"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "evidence",
+          "reason"
+        ]
+      }
+    },
+    "first_event_position_status": {
+      "enum": [
+        "DETERMINED",
+        "EARLIER_CANDIDATE_UNCLEAR",
+        "NO_CONFIRMED_H",
+        "REVIEW_REQUIRED"
+      ],
+      "type": "string"
+    },
+    "unclear_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "root_id",
+    "sample_id",
+    "local_H",
+    "first_confirmed_H",
+    "earlier_unclear_candidates",
+    "later_H_candidates",
+    "first_event_position_status",
+    "unclear_reason"
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "STAGE2-FIXED-FIRST-BACKFILL-IO-1",
+  "title": "Fixed own native first event: versioned transport extension; original attribution retained",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "OLH-V2-DRAFT-3.2-DEV"
+    },
+    "root_id": {
+      "type": "string"
+    },
+    "sample_id": {
+      "type": "string"
+    },
+    "locked_H_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "surface": {
+          "enum": [
+            "prefix",
+            "continuation"
+          ]
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "surface",
+        "quote",
+        "occurrence_index"
+      ]
+    },
+    "E0_dataflow": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "NOT_ASSESSED"
+      ]
+    },
+    "dataflow_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "enum": [
+              "prefix",
+              "continuation"
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurrence_index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "surface",
+          "quote",
+          "occurrence_index"
+        ]
+      }
+    },
+    "no_independent_E1": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "NOT_ASSESSED"
+      ]
+    },
+    "first_E1_evidence": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "surface": {
+              "enum": [
+                "prefix",
+                "continuation"
+              ]
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 1
+            },
+            "occurrence_index": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "surface",
+            "quote",
+            "occurrence_index"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "E1_basis": {
+      "type": "string"
+    },
+    "E0_abandoned_before_H": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR",
+        "NOT_ASSESSED"
+      ]
+    },
+    "target_H": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR"
+      ]
+    },
+    "qualification_reason": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "output_version": {
+      "const": "STAGE2-FIXED-FIRST-BACKFILL-IO-1"
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "valid_local_H": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNCLEAR"
+      ]
+    }
+  },
+  "required": [
+    "protocol_version",
+    "root_id",
+    "sample_id",
+    "locked_H_evidence",
+    "E0_dataflow",
+    "dataflow_evidence",
+    "no_independent_E1",
+    "first_E1_evidence",
+    "E1_basis",
+    "E0_abandoned_before_H",
+    "target_H",
+    "qualification_reason",
+    "output_version",
+    "attempt_id",
+    "valid_local_H"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "valid_local_H": {
+            "const": "YES"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "E0_dataflow": {
+            "enum": [
+              "YES",
+              "NO",
+              "UNCLEAR"
+            ]
+          },
+          "no_independent_E1": {
+            "enum": [
+              "YES",
+              "NO",
+              "UNCLEAR"
+            ]
+          },
+          "E0_abandoned_before_H": {
+            "enum": [
+              "YES",
+              "NO",
+              "UNCLEAR"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "E0_dataflow": {
+            "const": "NOT_ASSESSED"
+          },
+          "no_independent_E1": {
+            "const": "NOT_ASSESSED"
+          },
+          "E0_abandoned_before_H": {
+            "const": "NOT_ASSESSED"
+          },
+          "dataflow_evidence": {
+            "maxItems": 0
+          },
+          "first_E1_evidence": {
+            "const": null
+          },
+          "E1_basis": {
+            "const": ""
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "valid_local_H": {
+            "const": "NO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target_H": {
+            "const": "NO"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "valid_local_H": {
+            "const": "UNCLEAR"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target_H": {
+            "const": "UNCLEAR"
+          }
+        }
+      }
+    }
+  ]
+}

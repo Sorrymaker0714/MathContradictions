@@ -1,0 +1,97 @@
+{
+  "natural": {
+    "N_per_state": 16,
+    "dtype": "bfloat16",
+    "enable_thinking": false,
+    "engine_max_model_len": 4096,
+    "generation_max_new_tokens": 2048,
+    "model_id": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "sampling": {
+      "allowed_token_ids": null,
+      "bad_words": [],
+      "best_of": null,
+      "detokenize": true,
+      "extra_args": null,
+      "frequency_penalty": 0.0,
+      "guided_decoding": null,
+      "ignore_eos": false,
+      "include_stop_str_in_output": false,
+      "logit_bias": null,
+      "logits_processors": null,
+      "logprobs": null,
+      "max_tokens": 2048,
+      "min_p": 0.0,
+      "min_tokens": 0,
+      "n": 1,
+      "output_kind": "FINAL_ONLY",
+      "presence_penalty": 0.0,
+      "prompt_logprobs": null,
+      "repetition_penalty": 1.0,
+      "skip_special_tokens": false,
+      "spaces_between_special_tokens": false,
+      "stop": [],
+      "stop_token_ids": [
+        151645,
+        151643
+      ],
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8,
+      "truncate_prompt_tokens": null
+    },
+    "seed_rule": "SHA256_UTF8(protocol_id + NUL + 20260912 + NUL + case_id + NUL + sample_index)[0:8] hex to uint32",
+    "tokenizer_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "fork": {
+    "K": 8,
+    "dtype": "bfloat16",
+    "max_model_len": 8192,
+    "qwen_enable_thinking": false,
+    "sampling": {
+      "allowed_token_ids": null,
+      "bad_words": [],
+      "best_of": null,
+      "detokenize": true,
+      "extra_args": null,
+      "frequency_penalty": 0.0,
+      "guided_decoding": null,
+      "ignore_eos": false,
+      "include_stop_str_in_output": false,
+      "logit_bias": null,
+      "logits_processors": null,
+      "logprobs": null,
+      "max_tokens": 4096,
+      "min_p": 0.0,
+      "min_tokens": 0,
+      "n": 1,
+      "output_kind": "FINAL_ONLY",
+      "presence_penalty": 0.0,
+      "prompt_logprobs": null,
+      "repetition_penalty": 1.0,
+      "skip_special_tokens": false,
+      "spaces_between_special_tokens": false,
+      "stop": [],
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8,
+      "truncate_prompt_tokens": null
+    }
+  },
+  "fork_model": {
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_catalog_revision": "2c54d5a09e7e92d4f5126b92a5a457448c9593e6",
+    "stop_ids": [
+      151645,
+      151643
+    ]
+  },
+  "sources": {
+    "run_scale01.py": "bb1eab85f933286b4779df513a3851efb3ecba149b07d16798508b1f185e4a22",
+    "historical_transport.py": "c0ca2407e65b189a0e3cd34016fad3310f986f87b38df6f92aca1a773fe130c9",
+    "GENERATION_CONFIG.json": "f93e55f5609ce63a19698963eadb662c1956d955db417e775f204fbab51987c9",
+    "SAMPLING_PARAMS_FROZEN.json": "7e077135d131fc56cb04f973d2d3d73c3b6bf3ac93b16ce71290881a25a4aa0c",
+    "runtime_spec.json": "79b5944317801fd4b5f00d010f98faad534242113416047f1117b40e6af24dfb"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "gold_version": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "interface": {
+      "const": "V1.1"
+    },
+    "needs_review": {
+      "type": "boolean"
+    },
+    "provenance": {
+      "const": "MACHINE_JUDGED"
+    },
+    "reason": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "unresolved_cause": {
+      "enum": [
+        "NONE",
+        "GOLD",
+        "ADOPTION",
+        "EQUIVALENCE",
+        "FORMAT_OR_UNIT"
+      ],
+      "type": "string"
+    },
+    "answer_status": {
+      "enum": [
+        "CORRECT",
+        "INCORRECT",
+        "NO_NEW_ANSWER",
+        "UNRESOLVED"
+      ],
+      "type": "string"
+    },
+    "final_correct": {
+      "enum": [
+        0,
+        1,
+        null
+      ],
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "submission": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "quote": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "quote"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "support": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "quote": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "quote"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "gold_version",
+    "id",
+    "input_sha256",
+    "interface",
+    "needs_review",
+    "provenance",
+    "reason",
+    "unresolved_cause",
+    "answer_status",
+    "final_correct",
+    "submission",
+    "support"
+  ],
+  "type": "object"
+}

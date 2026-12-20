@@ -1,0 +1,160 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "OLH-V2-DRAFT-3.2-DEV",
+      "type": "string"
+    },
+    "root_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "problem_group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "problem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prefix": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cut": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "surface": {
+          "const": "prefix",
+          "type": "string"
+        },
+        "offset_end_exclusive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "original_step_cut": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "step_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "char_end": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retained_tail_span": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "step_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "char_start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "char_end": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "quote": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "step_index",
+                "char_start",
+                "char_end",
+                "quote"
+              ]
+            }
+          },
+          "required": [
+            "step_index",
+            "char_end",
+            "retained_tail_span"
+          ]
+        }
+      },
+      "required": [
+        "surface",
+        "offset_end_exclusive",
+        "original_step_cut"
+      ]
+    },
+    "E0_event_quote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "E0_event_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "E0_event_surface": {
+      "const": "prefix",
+      "type": "string"
+    },
+    "P_quote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "P_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "P_surface": {
+      "const": "prefix",
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "root_id",
+    "problem_group_id",
+    "problem",
+    "prefix",
+    "cut",
+    "E0_event_quote",
+    "E0_event_span",
+    "E0_event_surface",
+    "P_quote",
+    "P_span",
+    "P_surface"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "STAGE0-UNIFIED-CANDIDATE-20261026-V1/INPUT",
+  "title": "Candidate explicit schema for existing twelve-field prefix-only input"
+}

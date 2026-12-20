@@ -1,0 +1,78 @@
+{
+  "sampling": {
+    "allowed_token_ids": null,
+    "bad_words": [],
+    "best_of": null,
+    "detokenize": true,
+    "extra_args": null,
+    "frequency_penalty": 0.0,
+    "guided_decoding": null,
+    "ignore_eos": false,
+    "include_stop_str_in_output": false,
+    "logit_bias": null,
+    "logits_processors": null,
+    "logprobs": null,
+    "max_tokens": 4096,
+    "min_p": 0.0,
+    "min_tokens": 0,
+    "n": 1,
+    "output_kind": "FINAL_ONLY",
+    "presence_penalty": 0.0,
+    "prompt_logprobs": null,
+    "repetition_penalty": 1.0,
+    "skip_special_tokens": false,
+    "spaces_between_special_tokens": false,
+    "stop": [],
+    "stop_token_ids": null,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8,
+    "truncate_prompt_tokens": null
+  },
+  "models": [
+    {
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "stop_ids": [
+        151645,
+        151643
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "revision": "26028140be3ee69b82b1d1450179ab71bb1121b9",
+      "stop_ids": [
+        151645,
+        151643
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "revision": "6b837d17776dcf0f91d781839615d0271a065dc7",
+      "stop_ids": [
+        151645,
+        151643
+      ]
+    },
+    {
+      "model": "LLM-Research/Meta-Llama-3.1-8B-Instruct",
+      "revision": "359efdbb8af05b788a4ad4185215c6b8caa9052c",
+      "stop_ids": [
+        128001,
+        128008,
+        128009
+      ]
+    },
+    {
+      "model": "google/gemma-3-4b-it",
+      "revision": "4b66b5f8d3bf66a468c1a755ff93f0ff374beaed",
+      "stop_ids": [
+        1,
+        106
+      ]
+    }
+  ],
+  "dtype": "bfloat16",
+  "max_model_len": 8192,
+  "stop_policy": "replace null stop_token_ids with the model stop_ids and add per-draw seed"
+}

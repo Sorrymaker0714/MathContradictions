@@ -1,0 +1,20 @@
+# Reader-provided inputs and local reconstructed material
+/data/
+/minimal/
+/filtered/
+/base/
+/full/
+/restored/
+/original/
+/core/results/
+/core/scripts/verification/*.jsonl
+# Local environments, caches and credentials
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+Thumbs.db

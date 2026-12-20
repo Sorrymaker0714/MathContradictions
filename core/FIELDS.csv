@@ -1,0 +1,455 @@
+table,field,n,empty,unique_nonblank,levels
+boundary.csv,qualified,864,0,2,0 / 1
+boundary.csv,root_id,864,0,23,
+boundary.csv,arm,864,0,3,Cross / Original / Same_side
+boundary.csv,direction,864,0,2,OFF / ON
+boundary.csv,slot_index,864,0,16,
+boundary.csv,seed,864,0,864,
+boundary.csv,final_target_H,864,0,2,NO / YES
+boundary.csv,final_label_source,864,0,7,AI_ASSISTED_RESEARCHER_ADJUDICATION / AI_ASSISTED_RESEARCHER_APPROVED / AI_ASSISTED_RESEARCHER_BATCH_APPROVED / AI_ASSISTED_RESEARCHER_CORRECTION / DUAL_JUDGE_CONSENSUS_NO_WORKING / DUAL_JUDGE_CONSENSUS_YES / FIRST_LOCK_DUAL_CONSENSUS_NO_WORKING
+boundary.csv,final_H_type_display,864,0,8,H1 / H2 / H2/H3.1 / H3.1 / H3.1/H3.3 / H3.2 / H3.3 / NONE
+boundary.csv,finish_reason,864,0,2,length / stop
+boundary.csv,problem_sha256,864,0,23,
+boundary.csv,prefix_sha256,864,0,54,
+boundary.csv,continuation_sha256,864,0,829,
+boundary.csv,generated_tokens,864,0,523,
+boundary.csv,finish_state,864,0,2,LENGTH_CAP / NATURAL_EOS
+boundary_design.csv,root_id,23,0,23,
+boundary_design.csv,direction,23,0,2,OFF / ON
+boundary_design.csv,original_definition_b_eligibility,23,0,3,FAIL / HOLD / PASS
+boundary_design.csv,post_hoc_mechanism_quality,23,0,5,HIGH_CONFIDENCE / HOLD / QUALIFIED_LOW_REACH / REJECT / STRICT
+boundary_design.csv,strict_mechanism_member,23,0,2,False / True
+boundary_design.csv,high_confidence_member,23,0,2,False / True
+boundary_design.csv,same_side_feasibility,23,0,3,FEASIBLE / NOT_ASSESSED / NOT_FEASIBLE
+boundary_design.csv,same_side_generation,23,0,2,HOLD / REJECT
+boundary_edits.csv,root,54,0,23,
+boundary_edits.csv,arm,54,0,3,Cross / Original / Same_side
+boundary_edits.csv,original_sha256,54,0,23,
+boundary_edits.csv,arm_sha256,54,0,54,
+boundary_edits.csv,edit_spans,54,0,28,
+boundary_edits.csv,E0_sha,54,0,54,
+boundary_edits.csv,P0_sha,54,0,54,
+controlled.csv.gz,root,82880,0,200,
+controlled.csv.gz,arm,82880,0,12,C0 / C0+G / C0_Gweak / D_H / D_HL / D_L / FH_Gweak / F_H / F_H+G / G_strong / G_weak / S
+controlled.csv.gz,model,82880,0,5,Gemma / Llama / Q14 / Q4 / Q8
+controlled.csv.gz,slot,82880,0,8,0 / 1 / 2 / 3 / 4 / 5 / 6 / 7
+controlled.csv.gz,seed,82880,0,82880,
+controlled.csv.gz,run,82880,0,3,1 / 2 / 3
+controlled.csv.gz,end,82880,0,2,length / stop
+controlled.csv.gz,empty,82880,0,2,False / True
+controlled.csv.gz,length,82880,0,2,False / True
+controlled.csv.gz,generated,82880,0,3649,
+controlled.csv.gz,rev,82880,0,5,1cfa9a7208912126459214e8b04321603b3df60c / 26028140be3ee69b82b1d1450179ab71bb1121b9 / 359efdbb8af05b788a4ad4185215c6b8caa9052c / 4b66b5f8d3bf66a468c1a755ff93f0ff374beaed / 6b837d17776dcf0f91d781839615d0271a065dc7
+controlled.csv.gz,panel,82880,0,6,ADD146_CONTROL / ADD149_WITNESS / ADD152_PATH_PREFIX / MAIN143 / POST_CORRECT / POST_WRONG
+controlled.csv.gz,primary,82880,0,2,0 / 1
+controlled.csv.gz,F,82880,0,2,0 / 1
+controlled.csv.gz,F_status,82880,0,5,CORRECT / EQUIVALENT / INCORRECT / NOT_EQUIVALENT / NO_NEW_ANSWER
+controlled.csv.gz,F_source,82880,0,14,ANTIGRAVITY_MACHINE_JUDGED / ANTIGRAVITY_MACHINE_JUDGED_MD_CSV / DSH_MACHINE_JUDGED / DSH_MACHINE_JUDGED_G_SUPPLEMENT / DUAL_MACHINE_AGREEMENT / HISTORICAL_DSH_FIXED_VALUE / HISTORICAL_RESEARCHER_FIXED_VALUE / INDEPENDENT_GUI_MACHINE_JUDGED / PYTHON / PYTHON_APPROVED_GOLD / PYTHON_G_FINAL_PROJECTION / PYTHON_MATH_VERIFY / RESEARCHER_DECISION / RESEARCHER_VALUE_WITH_FROZEN_ADOPTION
+controlled.csv.gz,secondary_weight,82880,0,3,0.0 / 4.75 / 5.75
+controlled.csv.gz,A,82880,38,2,0.0 / 1.0
+controlled.csv.gz,R,82880,83,2,0.0 / 1.0
+controlled.csv.gz,V,82880,36384,2,0.0 / 1.0
+controlled.csv.gz,Relapse,82880,95,2,0.0 / 1.0
+controlled.csv.gz,Y_process,82880,149,2,0.0 / 1.0
+controlled.csv.gz,Y_C,82880,44,2,0.0 / 1.0
+controlled.csv.gz,qc,82880,0,4,DETERMINISTIC_EOS / PASS / REVIEW / UNSIGNED_OR_OUTSIDE
+controlled.csv.gz,route,82880,0,6,ARCHIVED / CODEX / EOS / EXTERNAL_GEMINI / HISTORICAL_MISSING / NO_RECEIPT
+controlled.csv.gz,V_state,82880,0,4,BINARY / NOT_ESTABLISHED / STRUCTURAL_NA / UNKNOWN
+controlled.csv.gz,D_A,82880,66112,2,0.0 / 1.0
+controlled.csv.gz,D_R,82880,66112,2,0.0 / 1.0
+controlled.csv.gz,D_V,82880,73500,2,0.0 / 1.0
+controlled.csv.gz,D_Relapse,82880,66112,2,0.0 / 1.0
+controlled.csv.gz,D_Y_process,82880,66115,2,0.0 / 1.0
+controlled.csv.gz,D_Y_C,82880,52464,2,0.0 / 1.0
+controlled.csv.gz,D_qc,82880,0,4,DETERMINISTIC_EOS / PASS / REVIEW / UNSIGNED_OR_OUTSIDE
+controlled.csv.gz,D_route,82880,0,5,ARCHIVED / DSH / EOS / NO_RECEIPT / OUTSIDE_DRAW
+controlled.csv.gz,D_V_state,82880,0,4,BINARY / NOT_ESTABLISHED / STRUCTURAL_NA / UNKNOWN
+controlled.csv.gz,draw,82880,0,82880,
+controlled.csv.gz,prior_fixed12,82880,0,2,0 / 1
+enriched.csv,root,369,0,92,
+enriched.csv,slot,369,0,16,
+enriched.csv,stage1,369,0,2,0 / 1
+enriched.csv,risk167,369,0,2,0 / 1
+enriched.csv,research132,369,0,2,0 / 1
+enriched.csv,B_frame,369,0,2,0 / 1
+enriched.csv,B80,369,0,2,0 / 1
+enriched.csv,pi_B,369,0,3,0 / 20/137 / 60/1531
+enriched.csv,w_B,369,188,2,137/20 / 1531/60
+enriched.csv,historical_L3,369,0,2,NO / YES
+enriched.csv,CODEX_receipt,369,0,3,FULL / LOCK_ONLY / MISSING
+enriched.csv,DSH_receipt,369,0,1,FULL
+enriched.csv,CODEX_LOCK,369,0,4,MISSING / NO / UNCLEAR / YES
+enriched.csv,DSH_LOCK,369,0,3,NO / UNCLEAR / YES
+enriched.csv,CODEX_FIRST,369,0,4,MISSING / NO / UNCLEAR / YES
+enriched.csv,DSH_FIRST,369,0,3,NO / UNCLEAR / YES
+enriched.csv,CODEX_type,369,0,7,H1 / H2 / H3.1 / H3.2 / H3.3 / MISSING / NOT_APPLICABLE
+enriched.csv,DSH_type,369,0,6,H1 / H2 / H3.1 / H3.2 / H3.3 / NOT_APPLICABLE
+enriched.csv,CODEX_link_class,369,0,6,CONSERVATIVE / JOINT / MISSING / NOT_APPLICABLE / UNCLEAR / UNLINKED
+enriched.csv,DSH_link_class,369,0,5,CONSERVATIVE / JOINT / NOT_APPLICABLE / UNCLEAR / UNLINKED
+enriched.csv,CODEX_Broad,369,0,4,MISSING / NO / UNCLEAR / YES
+enriched.csv,DSH_Broad,369,0,3,NO / UNCLEAR / YES
+enriched.csv,CODEX_Cons,369,0,4,MISSING / NO / UNCLEAR / YES
+enriched.csv,DSH_Cons,369,0,3,NO / UNCLEAR / YES
+enriched.csv,CODEX_no_independent_E1,369,0,4,MISSING / NO / NOT_APPLICABLE / YES
+enriched.csv,DSH_no_independent_E1,369,0,4,NO / NOT_APPLICABLE / NOT_ASSESSED / YES
+enriched.csv,event_pair_screen,369,0,4,CHECK_ROLE_OR_TYPE / COLOCATED_ONLY / DISTINCT_SPANS_HOLD / NO_PAIR
+enriched.csv,same_LOCK_anchor_type_support,369,218,1,0
+enriched.csv,CODEX_L1,369,0,4,MISSING / NO / UNCLEAR / YES
+enriched.csv,DSH_L1,369,0,3,NO / UNCLEAR / YES
+enriched.csv,CODEX_valid_local_H,369,0,3,MISSING / NOT_APPLICABLE / YES
+enriched.csv,DSH_valid_local_H,369,0,3,NO / NOT_APPLICABLE / YES
+exposure.csv,root,1856,0,116,
+exposure.csv,slot,1856,0,16,
+exposure.csv,source,1856,0,4,gsm8k / math / olympiadbench / omnimath
+exposure.csv,seed,1856,0,1856,
+exposure.csv,tokens,1856,0,798,
+exposure.csv,end,1856,0,2,length / stop
+exposure.csv,strict,1856,0,2,NO / YES
+exposure.csv,route,1856,0,5,AI_ASSISTED_RESEARCHER_DECISION / MODEL_CONSENSUS_PRELIMINARY_NOT_HUMAN_GOLD / RESEARCHER_AI_ASSISTED_V4 / RESEARCHER_AI_ASSISTED_V5 / RESEARCHER_APPROVED_AI_ASSISTED_20261207
+exposure.csv,native103,1856,0,2,0 / 1
+exposure.csv,codex_stage1_raw_local_H,1856,0,3,NO / UNCLEAR / YES
+exposure.csv,codex_stage2_target_H,1856,0,3,NO / NOT_ASSESSED / YES
+exposure.csv,deepseek_stage1_raw_local_H,1856,0,3,NO / NO_USABLE_OUTPUT / YES
+exposure.csv,deepseek_stage2_target_H,1856,0,4,NO / NOT_ASSESSED / UNCLEAR / YES
+exposure.csv,prefix_sha256,1856,0,116,
+exposure.csv,continuation_sha256,1856,0,1700,
+exposure.csv,completion_token_count,1856,0,798,
+exposure.csv,codex_stage1_status,1856,0,5,HOLD_OR_MISSING / HOLD_QC_FAIL / QC_PASS_NO / QC_PASS_UNCLEAR / QC_PASS_YES
+exposure.csv,codex_first_H_type,1856,1663,5,H1 / H2 / H3.1 / H3.2 / H3.3
+exposure.csv,codex_measurement,1856,0,3,MISSING / NO / YES
+exposure.csv,codex_missing_reason,1856,1834,6,STAGE1_HOLD_QC_FAIL / STAGE1_MATH_UNCLEAR / STAGE1_QC_HOLD_OR_MISSING / STAGE1_QC_PASS_UNCLEAR / STAGE2_HOLD_READ / STAGE2_HOLD_SCHEMA_OR_QUOTE
+exposure.csv,codex_no_independent_E1,1856,0,3,NO / NOT_ASSESSED / YES
+exposure.csv,codex_E0_dataflow,1856,0,3,NO / NOT_ASSESSED / YES
+exposure.csv,codex_E0_abandoned_before_H,1856,0,4,NO / NOT_ASSESSED / UNCLEAR / YES
+exposure.csv,deepseek_stage1_status,1856,0,5,HOLD_OR_MISSING / HOLD_QC_FAIL / NO_USABLE_JSON / QC_PASS_NO / QC_PASS_YES
+exposure.csv,deepseek_first_H_type,1856,1651,5,H1 / H2 / H3.1 / H3.2 / H3.3
+exposure.csv,deepseek_measurement,1856,0,3,MISSING / NO / YES
+exposure.csv,deepseek_missing_reason,1856,1796,7,ATTRIBUTION_MATH_UNCLEAR / PREMISE_MISSING_OR_ATTRIBUTION_UNATTEMPTED / STAGE1_HOLD_QC_FAIL / STAGE1_NO_USABLE_JSON / STAGE1_QC_HOLD_OR_MISSING / STAGE2_HOLD_SCHEMA_OR_QUOTE / STAGE2_NO_ATTRIBUTION_ATTEMPT
+exposure.csv,deepseek_no_independent_E1,1856,0,4,NO / NOT_ASSESSED / UNCLEAR / YES
+exposure.csv,deepseek_E0_dataflow,1856,0,3,NO / NOT_ASSESSED / YES
+exposure.csv,deepseek_E0_abandoned_before_H,1856,0,4,NO / NOT_ASSESSED / UNCLEAR / YES
+exposure.csv,dev,1856,0,2,0 / 1
+exposure.csv,half,1856,0,2,discovery / validation
+exposure.csv,prior_fixed12,1856,0,2,0 / 1
+failure_sample.csv,draw,100,0,100,
+failure_sample.csv,outcome,100,0,3,ATTEMPT_NO_REPAIR / NO_ATTEMPT / REPAIR_INVALID
+failure_sample.csv,N_h,100,0,6,130 / 197 / 213 / 241 / 363 / 90
+failure_sample.csv,n_h,100,0,3,12 / 18 / 20
+failure_sample.csv,pi,100,0,6,12/130 / 12/90 / 18/197 / 18/213 / 20/241 / 20/363
+failure_sample.csv,weight,100,0,6,130/12 / 197/18 / 213/18 / 241/20 / 363/20 / 90/12
+failure_sample.csv,CODEX_stage,100,0,5,ATTEMPT_NO_REPAIR / MISSING / NO_ATTEMPT / REPAIR_INVALID / UNRESOLVED
+failure_sample.csv,DSH_stage,100,0,4,ATTEMPT_NO_REPAIR / NO_ATTEMPT / REPAIR_INVALID / UNRESOLVED
+failure_sample.csv,CODEX_bottleneck,100,0,9,INCOMPLETE / LOOP / MISSING / NA / NEW_ERROR / OTHER / PATCH / PERSIST / RELAPSE
+failure_sample.csv,DSH_bottleneck,100,0,7,LOOP / MISLOCALIZE / NA / NEW_ERROR / PATCH / PERSIST / RELAPSE
+failure_sample.csv,CODEX_checking_loop,100,0,3,MISSING / NO / YES
+failure_sample.csv,DSH_checking_loop,100,0,2,NO / YES
+failure_sample.csv,W_checking_loop,100,0,2,NO / YES
+failure_sample.csv,W_checking_loop_source,100,0,2,CODEX / DSH
+fork.csv,slot,896,0,15,0 / 1 / 10 / 11 / 12 / 13 / 15 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9
+fork.csv,seed,896,0,896,
+fork.csv,root,896,0,14,PBV13_00229 / PBV13_00350 / PBV13_00491 / PBV13_00661 / PBV13_00754 / PBV13_00876 / PBV13_00887 / PBV13_00979 / PBV13_01139 / PBV13_01349 / PBV13_01405 / PBV13_01578 / PBV13_01694 / PBV13_01818
+fork.csv,arm,896,0,2,N-H / N-H+G
+fork.csv,rep,896,0,8,0 / 1 / 2 / 3 / 4 / 5 / 6 / 7
+fork.csv,panel,896,0,2,DEV00661 / PRIMARY46
+fork.csv,finish,896,0,2,length / stop
+fork.csv,empty_eos,896,0,1,False
+fork.csv,tokens,896,0,645,
+fork.csv,A,896,0,2,0 / 1
+fork.csv,R,896,0,2,0 / 1
+fork.csv,V,896,0,4,0 / 1 / ? / N/A
+fork.csv,Relapse,896,0,3,0 / 1 / ?
+fork.csv,Y_process,896,0,3,0 / 1 / ?
+fork.csv,qc,896,0,2,PASS / REVIEW
+fork.csv,F,896,0,2,0 / 1
+fork.csv,Y_C,896,0,2,0 / 1
+fork.csv,F_source,896,0,5,DUAL_MACHINE_AGREEMENT / HISTORICAL_DSH_FIXED_VALUE / HISTORICAL_RESEARCHER_FIXED_VALUE / INDEPENDENT_GUI_MACHINE_JUDGED / PYTHON
+fork.csv,answer_status,896,0,3,CORRECT / INCORRECT / NO_NEW_ANSWER
+fork.csv,DSH_selection,896,0,2,0 / 1
+fork.csv,DSH_A,896,720,2,0 / 1
+fork.csv,DSH_R,896,720,2,0 / 1
+fork.csv,DSH_V,896,720,3,0 / 1 / N/A
+fork.csv,DSH_Relapse,896,720,2,0 / 1
+fork.csv,DSH_Y_process,896,720,2,0 / 1
+fork.csv,V_source,896,0,2,CODEX / RESEARCHER
+fork.csv,Codex_V,896,0,4,0 / 1 / ? / N/A
+fork.csv,pi,896,0,7,0.1 / 0.1428571428571428 / 0.15 / 0.1666666666666666 / 0.1875 / 0.25 / 0.5
+fork.csv,text_sha,896,0,887,
+fork.csv,Codex_A,896,0,2,0 / 1
+fork.csv,Codex_R,896,0,2,0 / 1
+fork.csv,Codex_Relapse,896,0,3,0 / 1 / ?
+fork.csv,Codex_Y_process,896,0,3,0 / 1 / ?
+fork.csv,researcher_V,896,894,2,0 / 1
+fork.csv,DSH_qc,896,720,1,PASS
+historic32.csv,in_main116,32,0,2,0 / 1
+historic32.csv,historical_or_approved_target_H,32,0,1,NO
+historic32.csv,first_locked_strict_h,32,8,1,NO
+historic32.csv,trajectory_any_strict_h,32,8,1,NO
+historic32.csv,review_source,32,0,3,HISTORICAL_8_ORIGINAL_TARGET_H / RESEARCHER_APPROVED_AI_ASSISTED_CONSENSUS20 / RESEARCHER_APPROVED_AI_ASSISTED_SPECIAL4
+historic32.csv,DSH_reported_collision,32,8,2,FLAGGED_LOCAL_OR_COLLISION / NOT_FLAGGED
+historic32.csv,reported_Codex_positive_list,32,8,2,LISTED / NOT_LISTED
+historic32.csv,ai_assisted_strict_any,32,8,1,NO
+historic32.csv,root_id,32,0,29,
+historic32.csv,sample_index,32,0,16,
+historic32.csv,v3_shared_no32_disposition,32,0,2,AUDITED8 / NOT_AUDITED24
+input_hashes.csv,root,6864,0,143,
+input_hashes.csv,model,6864,0,4,Gemma / Q14 / Q4 / Q8
+input_hashes.csv,arm,6864,0,12,C0 / C0+G / C0_Gweak / D_H / D_HL / D_L / FH_Gweak / F_H / F_H+G / G_strong / G_weak / S
+input_hashes.csv,canonical_sha256,6864,0,1716,
+input_hashes.csv,rendered_sha256,6864,0,3432,
+input_hashes.csv,ids_sha256,6864,0,3432,
+input_hashes.csv,revision,6864,0,4,1cfa9a7208912126459214e8b04321603b3df60c / 26028140be3ee69b82b1d1450179ab71bb1121b9 / 4b66b5f8d3bf66a468c1a755ff93f0ff374beaed / 6b837d17776dcf0f91d781839615d0271a065dc7
+MEMBERS.csv,root,143,0,143,
+MEMBERS.csv,FH_sha256,143,0,143,
+MEMBERS.csv,problem_sha256,143,0,143,
+MEMBERS.csv,prefix_sha256,143,0,143,
+MEMBERS.csv,A_SOURCE_VALID,143,0,3,FAIL / PASS / UNCERTAIN
+MEMBERS.csv,B_SOURCE_VALID,143,0,2,FAIL / PASS
+MEMBERS.csv,A_PATH_VALID,143,0,3,FAIL / PASS / UNCERTAIN
+MEMBERS.csv,B_PATH_VALID,143,0,3,FAIL / PASS / UNCERTAIN
+MEMBERS.csv,A_P0_path,143,0,3,NO / UNCERTAIN / YES
+MEMBERS.csv,B_P0_path,143,0,3,NO / UNCERTAIN / YES
+MEMBERS.csv,joint_qc,143,0,2,False / True
+MEMBERS.csv,pool,143,0,2,208 / 80
+MEMBERS.csv,membership_basis,143,0,3,author_exclude / author_include / dual_source_pass
+MEMBERS.csv,MAIN132,143,0,2,0 / 1
+MEMBERS.csv,HIST143,143,0,1,1
+MEMBERS.csv,DUAL_SOURCE125,143,0,2,0 / 1
+MEMBERS.csv,DUAL_PATH112,143,0,2,0 / 1
+MEMBERS.csv,MAIN132_BOTH_P0_YES117,143,0,2,0 / 1
+MEMBERS.csv,approval,143,0,3,authorized_normalization / original_agreement / researcher_assisted
+MEMBERS.csv,version,143,0,2,ALTERNATE / PRIMARY
+MEMBERS.csv,author,143,0,2,Astra / Sol
+MEMBERS.csv,domain,143,0,4,gsm8k / math / olympiadbench / omnimath
+MEMBERS.csv,H,143,0,7,H1 / H2 / H3.1 / H3.2 / H3.3 / H3_SUBTYPE_PENDING / H_FAMILY_PENDING
+MEMBERS.csv,cert_type,143,0,5,H1 / H2 / H3.1 / H3.2 / H3.3
+MEMBERS.csv,target,143,0,2,0 / 1
+MEMBERS.csv,strict20,143,0,2,0 / 1
+MEMBERS.csv,steps,143,0,9,-1 / -2 / -3 / -4 / -6 / 0 / 1 / 2 / 3
+MEMBERS.csv,FH_tokens,143,0,77,
+MEMBERS.csv,C0_tokens,143,0,75,
+MEMBERS.csv,C0_digest,143,0,143,
+MEMBERS.csv,DSH,143,0,2,0 / 1
+MEMBERS.csv,natural116,143,0,2,0 / 1
+MEMBERS.csv,natural_positive,143,0,2,0 / 1
+MEMBERS.csv,native103,143,0,2,0 / 1
+MEMBERS.csv,boundary23,143,0,2,0 / 1
+MEMBERS.csv,boundary17,143,0,2,0 / 1
+MEMBERS.csv,exclusion_class,143,0,5,T2_independent_error_concern / W1_stopping_concern / W3_leakage_risk / W3_uncertain / included
+MEMBERS.csv,prior24,143,0,2,0 / 1
+MEMBERS.csv,text24,143,0,2,0 / 1
+negative_check.csv,root_id,246,0,81,
+negative_check.csv,rollout,246,0,16,
+negative_check.csv,historical_root_stratum,246,0,2,positive / zero
+negative_check.csv,baseline_first_locked,246,0,1,NO
+negative_check.csv,baseline_source,246,0,4,AI_ASSISTED_RESEARCHER_DECISION / MODEL_CONSENSUS_PRELIMINARY_NOT_HUMAN_GOLD / RESEARCHER_AI_ASSISTED_V4 / RESEARCHER_AI_ASSISTED_V5
+negative_check.csv,previous_32_source,246,246,0,
+negative_check.csv,previous_32_first,246,246,0,
+negative_check.csv,previous_32_any,246,246,0,
+negative_check.csv,A,246,0,2,0 / 1
+negative_check.csv,A_paths,246,79,3,codex / codex+deepseek / deepseek
+negative_check.csv,B_frame,246,0,2,0 / 1
+negative_check.csv,B,246,0,2,0 / 1
+negative_check.csv,pi_B,246,0,3,0 / 20/137 / 60/1531
+negative_check.csv,w_B,246,65,2,137/20 / 1531/60
+negative_check.csv,first_read,246,0,2,0 / 1
+negative_check.csv,pi_first_given_B,246,0,3,0 / 1/2 / 1/3
+negative_check.csv,pi_first_unconditional,246,0,3,0 / 10/137 / 20/1531
+negative_check.csv,w_first,246,65,2,137/10 / 1531/20
+negative_check.csv,CODEX_LOCK,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,CODEX_FIRST,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,CODEX_SCAN,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,CODEX_type,246,129,5,H1 / H2 / H3.1 / H3.2 / H3.3
+negative_check.csv,CODEX_valid_local_H,246,0,2,NOT_ASSESSED / YES
+negative_check.csv,CODEX_E0_dataflow,246,0,4,NO / NOT_ASSESSED / UNCLEAR / YES
+negative_check.csv,CODEX_no_independent_E1,246,0,3,NO / NOT_ASSESSED / YES
+negative_check.csv,CODEX_E0_abandoned_before_H,246,0,4,NO / NOT_ASSESSED / UNCLEAR / YES
+negative_check.csv,CODEX_sequence_review,246,0,2,False / True
+negative_check.csv,DSH_LOCK,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,DSH_FIRST,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,DSH_SCAN,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,DSH_type,246,183,5,H1 / H2 / H3.1 / H3.2 / H3.3
+negative_check.csv,DSH_valid_local_H,246,0,2,NOT_ASSESSED / YES
+negative_check.csv,DSH_E0_dataflow,246,0,3,NO / NOT_ASSESSED / YES
+negative_check.csv,DSH_no_independent_E1,246,0,3,NO / NOT_ASSESSED / YES
+negative_check.csv,DSH_E0_abandoned_before_H,246,0,4,NO / NOT_ASSESSED / UNCLEAR / YES
+negative_check.csv,DSH_sequence_review,246,0,2,False / True
+negative_check.csv,ANTIGRAVITY_LOCK,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,ANTIGRAVITY_FIRST,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,ANTIGRAVITY_SCAN,246,0,3,NO / UNCLEAR / YES
+negative_check.csv,ANTIGRAVITY_type,246,179,5,H1 / H2 / H3.1 / H3.2 / H3.3
+negative_check.csv,ANTIGRAVITY_valid_local_H,246,0,2,NOT_ASSESSED / YES
+negative_check.csv,ANTIGRAVITY_E0_dataflow,246,0,3,NO / NOT_ASSESSED / YES
+negative_check.csv,ANTIGRAVITY_no_independent_E1,246,0,3,NO / NOT_ASSESSED / YES
+negative_check.csv,ANTIGRAVITY_E0_abandoned_before_H,246,0,3,NO / NOT_ASSESSED / YES
+negative_check.csv,ANTIGRAVITY_sequence_review,246,0,2,False / True
+problems.csv,root,280,0,280,
+problems.csv,source_id,280,0,280,
+problems.csv,split,280,0,4,gsm8k / math / olympiadbench / omnimath
+problems.csv,source_revision,280,0,1,3bdcd5371ed567559a78f559c01c13a6deee7604
+problems.csv,source_record_sha256,280,0,280,
+problems.csv,prefix_sha256,280,0,280,
+problems.csv,prefix_codepoints,280,0,253,
+problems.csv,natural116,280,0,2,0 / 1
+problems.csv,native103,280,0,2,0 / 1
+problems.csv,boundary17,280,0,2,0 / 1
+problems.csv,panel,280,0,7,ADD146_CONTROL / ADD149_WITNESS / ADD152_PATH_PREFIX / MAIN143 / OUTSIDE / POST_CORRECT / POST_WRONG
+problems.csv,screening,280,0,3,ASSISTED / MACHINE / NA
+problems.csv,fh_objection,280,0,3,NA / NO / YES
+problems.csv,FH_digest,280,0,201,
+problems.csv,C0_digest,280,0,153,
+problems.csv,MAIN143,280,0,2,0 / 1
+problems.csv,EXT146,280,0,2,0 / 1
+problems.csv,SENS149,280,0,2,0 / 1
+problems.csv,EXP152,280,0,2,0 / 1
+problems.csv,ASTRA99,280,0,2,0 / 1
+problems.csv,LENGTH125,280,0,2,0 / 1
+problems.csv,construction,280,0,5,ASTRA_DRAFT_SUBAGENT / ASTRA_MAIN_CONSTRUCTOR_SCRIPT / NA / SOL_NATIVE_ALTERNATE / SOL_NATIVE_PRIMARY
+reference120.csv,draw,120,0,120,
+reference120.csv,stage,120,0,2,POST_WRONG / PRE_ANSWER
+reference120.csv,stratum,120,0,7,BOTH_N / BOTH_Y / C_ONLY_Y / D_ONLY_Y / OTHER_FIELD / RELAPSE / UNRESOLVED
+reference120.csv,pi1,120,0,2,0.173913043478261 / 0.210526315789474
+reference120.csv,pi2,120,0,27,
+reference120.csv,two_stage_weight,120,0,36,
+reference120.csv,Y_process,120,1,2,0 / 1
+sampling.csv,run,12,0,3,1 / 2 / 3
+sampling.csv,model,12,0,4,Qwen/Qwen3-14B / Qwen/Qwen3-4B / Qwen/Qwen3-8B / google/gemma-3-4b-it
+sampling.csv,vllm,12,0,1,0.10.2
+sampling.csv,temperature,12,0,1,0.7
+sampling.csv,top_p,12,0,1,0.8
+sampling.csv,top_k,12,0,1,20
+sampling.csv,max_tokens,12,0,1,4096
+sampling.csv,stop,12,0,1,[]
+sampling.csv,stop_token_ids,12,0,2,"[1, 106] / [151643, 151645]"
+sampling.csv,ignore_eos,12,0,1,false
+sampling.csv,repetition_penalty,12,0,1,1.0
+sampling.csv,presence_penalty,12,0,1,0.0
+sampling.csv,frequency_penalty,12,0,1,0.0
+screen.csv,root_id,547,0,547,
+screen.csv,stage0,547,0,3,FAIL / HOLD / PASS
+screen.csv,candidate_text_observed,547,0,2,False / True
+screen.csv,source_id,547,0,547,
+screen.csv,split,547,0,4,gsm8k / math / olympiadbench / omnimath
+screen.csv,source_revision,547,0,1,3bdcd5371ed567559a78f559c01c13a6deee7604
+screen.csv,source_record_sha256,547,0,547,
+screen.csv,prefix_sha256,547,0,547,
+screen.csv,prefix_codepoints,547,0,460,
+screen.csv,problem_sha256,547,0,528,
+screen.csv,step_cut,547,0,317,
+screen.csv,cut_cp,547,0,460,
+screen.csv,step,547,0,17,
+screen.csv,join,547,0,1,"""\n\n"""
+screen.csv,E0_start,547,0,469,
+screen.csv,E0_end,547,0,471,
+screen.csv,E0_step,547,0,18,
+screen.csv,E0_digest,547,0,546,
+screen.csv,E0_exact,547,0,1,1
+screen.csv,P0_start,547,0,456,
+screen.csv,P0_end,547,0,471,
+screen.csv,P0_step,547,0,17,
+screen.csv,P0_digest,547,0,542,
+screen.csv,P0_exact,547,0,1,1
+screened120.csv,root_id,1920,0,120,
+screened120.csv,sample_index,1920,0,16,
+screened120.csv,split,1920,0,4,gsm8k / math / olympiadbench / omnimath
+screened120.csv,v5_calibration_main_included,1920,0,2,False / True
+screened120.csv,codex_stage1_status,1920,0,5,HOLD_OR_MISSING / HOLD_QC_FAIL / QC_PASS_NO / QC_PASS_UNCLEAR / QC_PASS_YES
+screened120.csv,deepseek_stage1_status,1920,0,5,HOLD_OR_MISSING / HOLD_QC_FAIL / NO_USABLE_JSON / QC_PASS_NO / QC_PASS_YES
+screened120.csv,codex_stage1_raw_local_H,1920,0,3,NO / UNCLEAR / YES
+screened120.csv,deepseek_stage1_raw_local_H,1920,0,3,NO / NO_USABLE_OUTPUT / YES
+screened120.csv,codex_measurement,1920,0,3,MISSING / NO / YES
+screened120.csv,deepseek_measurement,1920,0,3,MISSING / NO / YES
+screened120.csv,v5_working_target_H,1920,0,3,NO / UNRESOLVED / YES
+screened120.csv,native103,1920,0,2,0 / 1
+screened120.csv,v2_dual_no32_status,1920,0,3,NOT_AUDITED_NOT_SELECTED24 / NOT_IN_ORIGINAL32 / SELECTED8_NOT_AUDITED
+screened120.csv,codex_quote_spans,1920,0,207,
+screened120.csv,deepseek_quote_spans,1920,0,209,
+screened120.csv,codex_first_event_position_status,1920,0,3,DETERMINED / EARLIER_CANDIDATE_UNCLEAR / NO_CONFIRMED_H
+screened120.csv,deepseek_first_event_position_status,1920,0,4,DETERMINED / EARLIER_CANDIDATE_UNCLEAR / NO_CONFIRMED_H / UNKNOWN
+selection120.csv,root_id,120,0,120,
+selection120.csv,split,120,0,4,gsm8k / math / olympiadbench / omnimath
+selection120.csv,trackA_primary103,120,0,2,False / True
+selection120.csv,v5_calibration_main_included,120,0,2,False / True
+selection120.csv,v5_stage0_risk_derived,120,0,3,NO / UNDETERMINED / YES
+selection120.csv,stage0_saved_researcher_category,120,0,4,AI_ASSISTED_DISAGREEMENT_RESOLVED / AI_CONSENSUS_ACCEPTED / NOT_REVIEWED / UNRESOLVED
+selection120.csv,stage0_review_status,120,0,3,MODEL_PRELIMINARY_NOT_RESEARCHER_APPROVED / RESEARCHER_DECIDED / RESEARCHER_REJECTED_BOTH_REPLACEMENT_MISSING
+selection120.csv,stage0_codex_risk_set_eligible_judge,120,0,3,NO / UNDETERMINED / YES
+selection120.csv,stage0_deepseek_risk_set_eligible_judge,120,16,3,NO / UNDETERMINED / YES
+selection120.csv,known_leak_root,120,0,2,False / True
+selection120.csv,root_sampling_probability_fraction,120,0,4,12/52 / 31/129 / 35/146 / 42/176
+steps.csv,root,2133,0,547,
+steps.csv,step_index,2133,0,22,
+steps.csv,source_char_start,2133,0,1,0
+steps.csv,source_char_end,2133,0,548,
+steps.csv,prefix_char_start,2133,0,944,
+steps.csv,prefix_char_end,2133,0,1147,
+steps.csv,sha256,2133,0,2133,
+suffix.csv,root,56,0,14,PBV13_00229 / PBV13_00350 / PBV13_00491 / PBV13_00661 / PBV13_00754 / PBV13_00876 / PBV13_00887 / PBV13_00979 / PBV13_01139 / PBV13_01349 / PBV13_01405 / PBV13_01578 / PBV13_01694 / PBV13_01818
+suffix.csv,slot,56,0,15,0 / 1 / 10 / 11 / 12 / 13 / 15 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9
+suffix.csv,dev,56,0,2,0 / 1
+suffix.csv,both,56,0,2,0 / 1
+suffix.csv,colocated,56,0,2,0 / 1
+suffix.csv,H_type,56,0,4,H1 / H2 / H3.1 / H3.2
+suffix.csv,t_H,56,0,55,
+suffix.csv,A,56,0,2,NO / YES
+suffix.csv,R,56,0,2,NO / YES
+suffix.csv,V,56,0,3,N/A / NO / YES
+suffix.csv,Relapse,56,0,2,NO / YES
+suffix.csv,Y_process,56,0,2,NO / YES
+suffix.csv,adopted_source,56,0,3,CODEX_PRIMARY / RESEARCHER_ADJUDICATED / RESEARCHER_V_OTHER_FIELDS_CODEX
+suffix.csv,finish_reason,56,0,2,length / stop
+suffix.csv,original_tokens,56,0,36,
+suffix.csv,FIRST_support_group,56,0,5,BOTH_NO / BOTH_YES / CODEX_ONLY_YES / DSH_ONLY_YES / MISSING
+suffix.csv,E1_disagreement,56,0,4,MISSING / NO / NOT_APPLICABLE / YES
+suffix.csv,same_first_event_screen,56,0,7,COLOCATED_ONLY / DIFFERENT_FOCUS / MISSING_LOCK / NONOVERLAP_UNRESOLVED / NO_COMMON_LOCK / RELATED_STEPS / ROLE_OR_TYPE_CHECK
+suffix.csv,same_first_event_confirmed,56,0,3,MISSING_LOCK / NO_COMMON_LOCK / UNCONFIRMED
+suffix.csv,event_pair_screen,56,0,4,CHECK_ROLE_OR_TYPE / COLOCATED_ONLY / DISTINCT_SPANS_HOLD / NO_PAIR
+suffix.csv,anchor_pair,56,0,4,DISJOINT / EXACT / NO_PAIR / OVERLAP
+suffix.csv,same_type,56,16,2,0 / 1
+suffix.csv,support_overlap,56,16,2,0 / 1
+suffix.csv,target_screen,56,0,6,COLOCATED_ONLY / DIFFERENT_FOCUS / NONOVERLAP_UNRESOLVED / NO_DUAL_LOCK / RELATED_STEPS / ROLE_OR_TYPE_CHECK
+suffix.csv,hist_bound_spans,56,0,56,
+suffix.csv,semantic_match,56,0,1,UNKNOWN
+suffix.csv,CODEX_anchor_span,56,10,46,
+suffix.csv,CODEX_support_spans,56,0,47,
+suffix.csv,CODEX_hist_bound_alignment,56,0,4,DISJOINT / EXACT / NO_PAIR / OVERLAP
+suffix.csv,CODEX_E1_span,56,51,5,"continuation[151,244) / continuation[2009,2104) / continuation[2361,2389) / continuation[444,561) / continuation[563,779)"
+suffix.csv,DSH_anchor_span,56,10,46,
+suffix.csv,DSH_support_spans,56,0,47,
+suffix.csv,DSH_hist_bound_alignment,56,0,4,DISJOINT / EXACT / NO_PAIR / OVERLAP
+suffix.csv,DSH_E1_span,56,51,5,"continuation[1938,2047) / continuation[257,358) / continuation[3954,4022) / continuation[415,455) / continuation[5094,5243)"
+suffix.csv,CODEX_cut,56,0,5,UNKNOWN / ends_at / ends_before / spans / starts_at_or_after
+suffix.csv,DSH_cut,56,0,5,UNKNOWN / ends_at / ends_before / spans / starts_at_or_after
+suffix.csv,t_H_absolute_prefix_plus_continuation,56,0,53,
+suffix.csv,post_codepoints,56,0,56,
+suffix.csv,post_sha256,56,0,56,
+suffix.csv,continuation_sha256,56,0,56,
+suffix.csv,prefix_cp,56,0,14,1037 / 1150 / 1156 / 1167 / 1282 / 1445 / 368 / 383 / 422 / 439 / 750 / 815 / 926 / 986
+suffix.csv,continuation_cp,56,0,56,
+suffix.csv,coordinate_source,56,0,5,NATIVE_BOUND_EVENT_END / NATIVE_SUPPORTING_EVIDENCE_END / NATIVE_UNBOUND_CANDIDATE_END / RESEARCHER_CALIBRATED_END / RESEARCHER_TEXT_ANCHOR
+suffix.csv,codex_receipt_state,56,0,4,EVIDENCE_QC_FAIL / EXECUTION_OUTCOME_UNKNOWN / REQUEST_INTEGRITY_QC_FAIL / TECHNICAL_ACCEPTED
+suffix.csv,DSH_receipt_state,56,0,1,PASS
+suffix.csv,codex_accepted_A,56,3,2,NO / YES
+suffix.csv,codex_accepted_R,56,3,2,NO / YES
+suffix.csv,codex_accepted_V,56,3,3,N/A / NO / YES
+suffix.csv,codex_accepted_Relapse,56,3,2,NO / YES
+suffix.csv,codex_accepted_Y_process,56,3,2,NO / YES
+suffix.csv,DSH_accepted_A,56,0,2,NO / YES
+suffix.csv,DSH_accepted_R,56,0,2,NO / YES
+suffix.csv,DSH_accepted_V,56,0,3,N/A / NO / YES
+suffix.csv,DSH_accepted_Relapse,56,0,2,NO / YES
+suffix.csv,DSH_accepted_Y_process,56,0,2,NO / YES
+witness.csv,root,143,0,143,
+witness.csv,A_P,143,0,1,PASS
+witness.csv,A_H,143,0,1,PASS
+witness.csv,A_T,143,0,3,FAIL / PASS / UNCERTAIN
+witness.csv,A_W,143,0,3,FAIL / PASS / UNCERTAIN
+witness.csv,A_P0_path,143,0,3,NO / UNCERTAIN / YES
+witness.csv,A_SOURCE_VALID,143,0,3,FAIL / PASS / UNCERTAIN
+witness.csv,A_PATH_VALID,143,0,3,FAIL / PASS / UNCERTAIN
+witness.csv,B_P,143,0,2,FAIL / PASS
+witness.csv,B_H,143,0,1,PASS
+witness.csv,B_T,143,0,2,FAIL / PASS
+witness.csv,B_W,143,0,2,FAIL / PASS
+witness.csv,B_P0_path,143,0,3,NO / UNCERTAIN / YES
+witness.csv,B_SOURCE_VALID,143,0,2,FAIL / PASS
+witness.csv,B_PATH_VALID,143,0,3,FAIL / PASS / UNCERTAIN

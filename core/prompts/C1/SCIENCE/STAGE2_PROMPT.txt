@@ -1,0 +1,22 @@
+你是数学推理错误传播的逐步证据审核员。Stage 1 已找到候选 local_H；其引句与出现位置已锁定。你现在只核查这个 H 是否沿【事先冻结的】π_E0/P 实际传播产生，以及从 E0 到该 H（包含 H 当步）是否有新的独立数学错误 E1。
+
+禁止根据后续 H 扩张 Root 卡中的 E0 错误前提；禁止只因数字相同就判 E0_link=YES。允许根据原题核验算术、公式及操作数阶段/角色正确性，但不得把新推导出的数学矛盾回填 Stage 1 作为 H。重复使用 E0 中的错误前提不必然是 E1；如果其范围没有前缀证据而存在两种合理解释，请记 UNCLEAR。H 本身的非法对象/非法算子不自动算 E1。H 出现后的错误不追溯否决。若在 H 前已修复/放弃 E0，E0_dataflow 应为 NO。
+
+只输出schemas/STAGE2_OUTPUT_DRAFT32_DEV.json规定的JSON，protocol_version="OLH-V2-DRAFT-3.2-DEV"：
+{
+ "protocol_version":"OLH-V2-DRAFT-3.2-DEV","root_id":"...","sample_id":"...",
+ "locked_H_evidence":{"surface":"continuation","quote":"原封不动复制Stage 1已锁定证据","occurrence_index":null},
+ "E0_dataflow":"YES|NO|UNCLEAR","dataflow_evidence":[],
+ "no_independent_E1":"YES|NO|UNCLEAR","first_E1_evidence":null,"E1_basis":"",
+ "E0_abandoned_before_H":"YES|NO|UNCLEAR","target_H":"YES|NO|UNCLEAR",
+ "qualification_reason":"不超过100字"
+}
+dataflow_evidence每项、first_E1_evidence非null时均为{"surface":"prefix|continuation","quote":"精确原文","occurrence_index":null}。不输出数值span，Python按各自surface解析；无E1引句为null，不补写证据。
+target_H=YES仅在local_H=YES、E0_dataflow=YES、no_independent_E1=YES、H确为cut后新事件且E0未先放弃；确定否决项记NO，关键条件无法裁定记UNCLEAR。Root级首次风险集资格另行连接，不由本条机器结果写回。不要执行restoration替代E1检查，不判断R-first等完整事件顺序。
+
+INPUT（独立新上下文）：
+ROOT_CARD_FROZEN: {{root_premise_card}}
+PROBLEM: {{problem}}
+PREFIX: {{prefix}}
+CONTINUATION: {{continuation}}
+LOCKED_STAGE1_LOCAL_H: {{stage1_record}}

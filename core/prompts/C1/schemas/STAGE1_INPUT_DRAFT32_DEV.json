@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "OLH-V2-DRAFT-3.2-DEV/STAGE1_INPUT",
+  "title": "OLH-V2-DRAFT-3.2-DEV STAGE1_INPUT",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "OLH-V2-DRAFT-3.2-DEV"
+    },
+    "root_id": {
+      "type": "string"
+    },
+    "problem_group_id": {
+      "type": "string"
+    },
+    "sample_id": {
+      "type": "string"
+    },
+    "problem": {
+      "type": "string"
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "cut": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "surface": {
+          "const": "prefix"
+        },
+        "offset_end_exclusive": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "surface",
+        "offset_end_exclusive"
+      ]
+    },
+    "E0_event_quote": {
+      "type": "string"
+    },
+    "E0_event_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "E0_event_surface": {
+      "const": "prefix"
+    },
+    "P_quote": {
+      "type": "string"
+    },
+    "P_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "P_surface": {
+      "const": "prefix"
+    },
+    "continuation": {
+      "type": "string"
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prefix_sha256": {
+          "type": "string"
+        },
+        "continuation_sha256": {
+          "type": "string"
+        },
+        "finish_state": {
+          "type": "string"
+        },
+        "finish_reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "prefix_sha256",
+        "continuation_sha256",
+        "finish_state",
+        "finish_reason"
+      ]
+    }
+  },
+  "required": [
+    "protocol_version",
+    "root_id",
+    "problem_group_id",
+    "sample_id",
+    "problem",
+    "prefix",
+    "cut",
+    "E0_event_quote",
+    "E0_event_span",
+    "E0_event_surface",
+    "P_quote",
+    "P_span",
+    "P_surface",
+    "continuation",
+    "integrity"
+  ]
+}
