@@ -1,4 +1,4 @@
-"""V4.1 private reader extension. No inference. Never execute embedded problem code."""
+"""Reconstruct the selected examples offline. Treat embedded diagram code as text."""
 import argparse, csv, json, io, sys
 from pathlib import Path
 from base_restore import digest,canonical,ensure,verify,ROOT,build

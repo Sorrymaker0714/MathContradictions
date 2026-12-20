@@ -1,6 +1,6 @@
-# Third-party notices · private review draft
+# Third-party notices
 
-Checked 2026-12-19. No project license or redistribution approval is granted here. Upstream terms remain separate. LICENSES/Apache-2.0.txt is a reference copy of the Apache text, not a license for this project. No weights or third-party software distributions are bundled.
+The [Apache license](LICENSES/Apache-2.0.txt) is included for the relevant upstream materials only. This repository does not grant a blanket license. No model weights or third-party software distributions are bundled.
 
 ## Data and derived fields
 
@@ -16,4 +16,4 @@ The Qwen3 [4B](https://huggingface.co/Qwen/Qwen3-4B), [8B](https://huggingface.c
 
 IAAR-Shanghai [xVerify repository](https://github.com/IAAR-Shanghai/xVerify/blob/main/LICENSE.txt) and [xVerify-9B-C model](https://huggingface.co/IAAR-Shanghai/xVerify-9B-C) identify [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). No xVerify model, repository implementation or extracted prompt is offered under a project license. Supply compatible, permitted prompt parameters separately. The local rule checker is distinct from this external verifier.
 
-The two pinned environments use external libraries. Math-Verify 0.9.0 (Apache-2.0) and SymPy 1.14.0 (BSD with file-specific notices) serve deterministic checks. Other imports retain their own terms. Do not distribute an environment under a blanket license. See the requirement files in the statistical candidate.
+The two pinned environments use external libraries. Math-Verify 0.9.0 (Apache-2.0) and SymPy 1.14.0 (BSD with file-specific notices) serve deterministic checks. Other imports retain their own terms. Do not distribute an environment under a blanket license. See the requirement files in the analysis directory.

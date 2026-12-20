@@ -1,19 +1,50 @@
-# D223 v1 · private documentary replay
+# Reading a model continuation
 
-No license granted. Keep materials offline. Use Python 3.10+ with the standard library. Extract the reconstruction ZIP into reconstruct/, the unchanged V4.1 RC2 core into core/ and the optional supplement into texts/. Put the four permitted, unmodified ProcessBench JSON files at revision 3bdcd5371ed567559a78f559c01c13a6deee7604 into data/. Use a new destination each time. Never execute embedded figure code.
+Start with the [paper index](PAPER_EXAMPLES.csv). Each row describes a problem, an input or a particular draw. The `related_seq` column points to rows in the [manifest](MANIFEST.csv). Where a paper example refers to a group, the associated responses illustrate that group.
 
-~~~text
-python -B reconstruct/scripts/prepare_examples.py --processbench-dir data --core-dir core --output minimal
-python -B reconstruct/scripts/prepare_examples.py --processbench-dir data --core-dir core --texts-dir texts --output restored
-python -B reconstruct/scripts/prepare_examples.py --processbench-dir data --core-dir core --texts-dir texts --base40 --output original
-~~~
+## Reconstruct the input
 
-Use --require-complete only when expecting every requested string. For the separate strict simulation use its directory in place of texts/. The core and reconstruction tools themselves remain private candidates. Only the internal preview contains the full optional texts. Previews are not authorized for publication. Never substitute missing text with an empty string. RESULT.json describes the final pass, not the intermediate base/ cache. 01.json through 223.json contain per-position outputs. FIELDS.csv lists recovered hashes. With core but no supplemental fields, expect 136 exact prefills (119 empty additions, 9 weak and 8 strong reminders), 0 continuations, 36 logical inputs. With all 272 optional strings, expect 223 outputs, 223 prefills and 144 logical inputs. The first 89 original components also work in --base40 mode. No extension record carries a new paper citation.
+Use Python 3.10 or later. The reader uses only the standard library. Download the exact [ProcessBench revision](https://huggingface.co/datasets/Qwen/ProcessBench/tree/3bdcd5371ed567559a78f559c01c13a6deee7604) and put the four unmodified files `gsm8k.json`, `math.json`, `olympiadbench.json` and `omnimath.json` in `data/` at the repository root. Run the following from that root with a new output directory.
 
-## Scope and keys
+```bash
+python -B reconstruct/scripts/prepare_examples.py --processbench-dir data --core-dir core --texts-dir texts --require-complete --output full
+```
 
-The original 40 positions retain their original sequence. The extension completes two three-arm boundary examples and the four-billion-parameter Qwen model's twelve conditions for one controlled example. Nine positions were already included. These groups illustrate within-problem variation under a limited disclosure budget. Selection is purposive. Do not estimate population frequencies or replace the statistical panel with this set. Repeated strings remain distinct draws. The 12 controlled inputs on each of 12 problems use the same components as before. Matrix rows identify the selected sequences for each logical input. The examples are unrelated to how labels are included in the frozen analysis.
+Open `full/01.json`. The `prefix` ends where we stopped the original solution. The `applied` field contains any extra context supplied to the model. Together they form `prefill`. Only `text` is the new model response. Treat any embedded diagram code as text.
 
-MANIFEST.csv has a unique sample_id and component key. Use draw in core/labels/controlled.csv.gz, root/slot for exposure, root_id/arm/slot_index for boundary, root/parent_slot as slot/arm/rep for forks. Consult labels/DICTIONARY.md for unknowns and structural NA. Original suffixes are distinct from new fork draws. The shared parent fragment of 00350 ends at code point 512 of slot 3. Sequence 29 adds one space plus the strong reminder, rep 7. Sequence 30 continues directly, rep 6. No original parent suffix is bundled. 00661 is developmental. 01866 retains the validity disagreement. 00760 uses Gemma C0. 00335 has 96 positions in the expanded view and three in the base view. PAPER_EXAMPLES.csv retains the original 51 draw, input and group references. MANIFEST.csv paths resolve here, core/ paths from the common parent.
+The reader verifies the source files and record hashes before applying the edits in [recipes.json](recipes.json). It joins steps with two line breaks. All offsets use Unicode code points, starting at zero and excluding the right endpoint. The error and propagation spans refer to the prefix. `RESULT.json` gives the final totals and `FIELDS.csv` lists the recovered hashes. Missing strings appear as null.
 
-The source split and canonical record hashes are checked before slicing steps joined by two LF characters. Apply recorded edits right to left. All coordinates are Unicode code points in zero-based half-open intervals. E0 and P0 spans are prefix-relative. Sequence 17 uses the later frozen match. The evidence index contains 224 original spans and 30 additional historical boundary events. It does not assert that every position has an event. Canonical input hashes cover compact sorted UTF-8 JSON with user and assistant_prefill, whereas prefill hashes cover only the latter string. The 576 render associations are archival, not new tokenization. The append column describes the initial base pass, before loading strong reminder constants from core. Missing inputs are null. Original generation and grading are not run. See THIRD_PARTY_NOTICES.md.
+## What the examples cover
+
+We selected 40 continuations, 20 per study, to illustrate cases in the paper and a range of model responses. We added 183 draws to complete three comparisons. Nine of the draws in these comparisons already belonged to the original 40.
+
+| Problem | Comparison | Draws |
+|---|---|---:|
+| 00074 | Original, same-side edit and boundary-crossing edit | 3 × 16 |
+| 01370 | Original, same-side edit and boundary-crossing edit | 3 × 16 |
+| 00335 | Qwen3-4B on the function problem in Figure 1 | 12 × 8 |
+
+The 223 draws cover 26 problems and contain 219 distinct response texts. Identical responses keep their original draw identifiers. Use the full [statistical data](../core/README.md) for rates. These examples were chosen to illustrate behavior and cannot estimate overall label accuracy.
+
+The [input matrix](matrix.csv) lists all 12 conditions for each of 12 controlled problems. The [registration table](registration.csv) associates the 144 inputs with four models. Only the selected responses are included.
+
+## Matching labels
+
+| Study | File under `core/labels/` | Keys |
+|---|---|---|
+| Natural exposure | `exposure.csv` | root and slot |
+| Boundary edits | `boundary.csv` | root_id, arm and slot_index |
+| Fresh continuations | `fork.csv` | root, parent slot, arm and repeat |
+| Controlled interventions | `controlled.csv.gz` | draw |
+
+For the initial 40 examples, add `--base40`. To inspect inputs without the text supplement, omit both `--texts-dir texts` and `--require-complete`. This recovers all 223 problems and prefixes, 136 complete prefills and 36 logical inputs. The [empty supplement](../strict/README.md) tests the same case explicitly.
+
+## Notes on individual cases
+
+- **00350.** The two fresh draws share the first 512 code points of slot 3. Sequence 29 adds the warning. Sequence 30 continues directly. Neither is the original suffix.
+- **00404.** The source expression appears twice. Sequence 17 uses the occurrence identified by the recorded step coordinates.
+- **00582.** A secondary supporting phrase for the boundary-crossing edit in slot 0 has no exact match. Do not treat it as a verified quotation.
+- **00661.** This development prefix is excluded from the main natural recovery analysis.
+- **00760.** The example uses Gemma with the matched continuation.
+- **01370.** The historical rule counted an explicit negative radical on a real solution path. The model may subsequently rule out real solutions or switch to complex numbers. The 32 positives include later approvals. For same-side slot 9 the supporting span uses the first occurrence, [77, 103).
+- **01866.** The two evaluators disagree about post-repair validity and effective recovery for Qwen3-14B under the symptom cue in slot 2. Both readings are retained.
